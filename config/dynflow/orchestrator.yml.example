@@ -1,3 +1,4 @@
+<% require 'securerandom' %>
 :concurrency: 1
 :queues:
-  - dynflow_orchestrator
+  - dynflow_orchestrator:<%= SecureRandom.uuid %>

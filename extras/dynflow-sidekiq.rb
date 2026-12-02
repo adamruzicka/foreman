@@ -16,7 +16,7 @@ end
 rails_env_file = File.expand_path('./config/environment.rb', rails_root)
 require rails_env_file
 
-if Sidekiq[:queues].include?("dynflow_orchestrator")
+if Sidekiq[:queues].include?("dynflow_orchestrator") || Sidekiq[:queues].any? { |q| q.start_with? 'dynflow_orchestrator:' }
   Sidekiq[:dynflow_executor] = true
   ::Rails.application.dynflow.executor!
 elsif (Sidekiq[:queues] - ['dynflow_orchestrator']).any?
